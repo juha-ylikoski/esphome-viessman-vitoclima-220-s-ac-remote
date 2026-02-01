@@ -1,0 +1,48 @@
+direction: right
+
+desc: Viessmann Vitoclima 220-S IR remote {
+  shape: text
+  near: top-center
+  style: {
+    font-size: 55
+    italic: true
+  }
+}
+
+
+Arduino: Arduino Nano ESP32 {
+shape: rectangle
+	       D6: Pin D6 / GPIO9
+	       V5: 5V
+	       GND: GND
+	 }
+
+BaseResistor: 1kΩ Resistor {
+shape: cylinder
+	      }
+
+Transistor: 2N2222 {
+shape: circle
+	       B: Base
+	       C: Collector
+	       E: Emitter
+	    }
+
+LED_Circuit: LED Circuit{
+	R1: 14Ω Resistor
+	R2: 14Ω Resistor
+	LED1: IR LED 1 (940nm) {shape: hexagon}
+	LED2: IR LED 2 (940nm) {shape: hexagon}
+
+	R1 -> LED1
+	R2 -> LED2
+}
+
+Arduino.D6 -> BaseResistor -> Transistor.B
+Arduino.V5 -> LED_Circuit.R1
+Arduino.V5 -> LED_Circuit.R2
+
+LED_Circuit.LED1 -> Transistor.C
+LED_Circuit.LED2 -> Transistor.C
+
+Transistor.E -> Arduino.GND
